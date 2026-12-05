@@ -1,100 +1,101 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Tiền Phòng</title>
-  
+
   <!-- iOS PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Tiền Phòng">
-  <meta name="theme-color" content="#4338ca">
+  <meta name="theme-color" content="#F2F2F7">
   <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%234338ca'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system, sans-serif' font-size='220' font-weight='800' fill='%23ffffff'%3E₫%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='0' fill='%23007AFF'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-size='240' font-weight='700' fill='%23ffffff'%3E%E2%82%AB%3C/text%3E%3C/svg%3E">
 
   <style>
     :root {
-      /* Apple Finance Indigo & Slate Palette */
-      --primary: #4338ca;
-      --primary-hover: #3730a3;
-      --primary-subtle: rgba(67, 56, 202, 0.08);
-      --primary-border: rgba(67, 56, 202, 0.2);
-      
-      /* Member Identities (Thương hiệu riêng từng người) */
-      --tp-color: #2563eb;
-      --tp-bg: rgba(37, 99, 235, 0.09);
-      --tp-border: rgba(37, 99, 235, 0.25);
+      color-scheme: light;
 
-      --xt-color: #d97706;
-      --xt-bg: rgba(217, 119, 6, 0.09);
-      --xt-border: rgba(217, 119, 6, 0.25);
+      /* Apple HIG System Colors — Light */
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --fill-tertiary: rgba(118, 118, 128, 0.12);
+      --fill-quaternary: rgba(118, 118, 128, 0.08);
+      --row-pressed: #E5E5EA;
+      --separator: rgba(60, 60, 67, 0.14);
 
-      --hk-color: #059669;
-      --hk-bg: rgba(5, 150, 105, 0.09);
-      --hk-border: rgba(5, 150, 105, 0.25);
+      /* Translucent Bars */
+      --bar-bg: rgba(242, 242, 247, 0.84);
+      --tabbar-bg: rgba(249, 249, 249, 0.88);
 
-      /* iOS System Surfaces */
-      --bg: #f2f2f7;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #1c1c1e;
-      --text-muted: #636366;
-      
-      /* Financial Net Indicators */
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.1);
-      --green-border: rgba(16, 185, 129, 0.25);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.1);
-      --red-border: rgba(239, 68, 68, 0.25);
+      /* Labels */
+      --label: #000000;
+      --label-secondary: rgba(60, 60, 67, 0.68);
+      --label-tertiary: rgba(60, 60, 67, 0.42);
 
-      --safe-bottom: env(safe-area-inset-bottom, 16px);
-      --safe-top: env(safe-area-inset-top, 20px);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
-      --shadow-md: 0 4px 16px -2px rgba(28, 28, 30, 0.05), 0 2px 6px -1px rgba(28, 28, 30, 0.03);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      /* Tint & Semantic Colors */
+      --tint: #007AFF;
+      --tint-hover: #0066D6;
+      --tint-subtle: rgba(0, 122, 255, 0.12);
+      --green: #34C759;
+      --green-text: #1B873F;
+      --red: #FF3B30;
+      --red-text: #D70015;
+      --red-subtle: rgba(255, 59, 48, 0.10);
+
+      /* Subtle Member Dots (Apple System Hues) */
+      --dot-tp: #007AFF;
+      --dot-xt: #FF9500;
+      --dot-hk: #34C759;
+
+      /* Geometry */
+      --radius-group: 0px;
+      --radius-control: 0px;
+      --radius-sheet: 0px;
+
+      /* Safe Areas */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 140ms;
+      --dur-med: 220ms;
     }
 
     [data-theme="dark"] {
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --primary-subtle: rgba(99, 102, 241, 0.15);
-      --primary-border: rgba(99, 102, 241, 0.35);
+      color-scheme: dark;
 
-      --tp-color: #60a5fa;
-      --tp-bg: rgba(96, 165, 250, 0.14);
-      --tp-border: rgba(96, 165, 250, 0.35);
-
-      --xt-color: #fbbf24;
-      --xt-bg: rgba(251, 191, 36, 0.14);
-      --xt-border: rgba(251, 191, 36, 0.35);
-
-      --hk-color: #34d399;
-      --hk-bg: rgba(52, 211, 153, 0.14);
-      --hk-border: rgba(52, 211, 153, 0.35);
-
+      /* Apple HIG System Colors — Dark */
       --bg: #000000;
-      --surface: #1c1c1e;
-      --surface-subtle: #2c2c2e;
-      --border: #38383a;
-      --border-strong: #48484a;
-      --text: #ffffff;
-      --text-muted: #8e8e93;
+      --surface: #1C1C1E;
+      --surface-elevated: #2C2C2E;
+      --fill-tertiary: rgba(118, 118, 128, 0.24);
+      --fill-quaternary: rgba(118, 118, 128, 0.18);
+      --row-pressed: #2C2C2E;
+      --separator: rgba(84, 84, 88, 0.55);
 
-      --green: #34d399;
-      --green-bg: rgba(52, 211, 153, 0.14);
-      --green-border: rgba(52, 211, 153, 0.3);
-      --red: #f87171;
-      --red-bg: rgba(248, 113, 113, 0.14);
-      --red-border: rgba(248, 113, 113, 0.3);
+      --bar-bg: rgba(0, 0, 0, 0.82);
+      --tabbar-bg: rgba(28, 28, 30, 0.88);
 
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.6);
+      --label: #FFFFFF;
+      --label-secondary: rgba(235, 235, 245, 0.64);
+      --label-tertiary: rgba(235, 235, 245, 0.36);
+
+      --tint: #0A84FF;
+      --tint-hover: #3399FF;
+      --tint-subtle: rgba(10, 132, 255, 0.18);
+      --green: #30D158;
+      --green-text: #30D158;
+      --red: #FF453A;
+      --red-text: #FF453A;
+      --red-subtle: rgba(255, 69, 58, 0.16);
+
+      --dot-tp: #0A84FF;
+      --dot-xt: #FF9F0A;
+      --dot-hk: #30D158;
     }
 
     * {
@@ -104,616 +105,715 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    ::selection {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    input, textarea, button, select {
-      font-family: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
+    html {
+      background-color: var(--bg);
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 21px;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--label);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      padding-top: var(--safe-top);
-      padding-bottom: calc(75px + var(--safe-bottom));
-      transition: background-color 0.25s ease, color 0.25s ease;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(76px + var(--safe-bottom));
     }
 
-    /* Header */
-    header {
-      padding: 14px 20px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    input, textarea, button, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--tint);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       iOS NAVIGATION BAR & LARGE TITLE
+       ========================================================================== */
+    .ios-navbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background-color 0.25s ease;
-    }
-
-    .app-title {
-      font-size: 21px;
-      font-weight: 750;
-      color: var(--text);
-      letter-spacing: -0.4px;
+      z-index: 30;
+      padding: calc(8px + var(--safe-top)) 16px 8px;
+      min-height: calc(44px + var(--safe-top));
+      background: var(--bar-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
     }
 
-    .app-title-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--primary-subtle);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      letter-spacing: 0.2px;
-    }
-
-    .header-actions {
+    .ios-navbar-inner {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
       display: flex;
-      gap: 10px;
       align-items: center;
+      justify-content: space-between;
     }
 
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .nav-context {
       display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label-secondary);
+    }
+
+    .nav-context-sep {
+      opacity: 0.4;
+    }
+
+    .nav-icon-btn {
+      width: 44px;
+      height: 44px;
+      margin-right: -8px;
+      border: none;
+      background: transparent;
+      color: var(--tint);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      border-radius: 0px;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .icon-btn:active {
-      transform: scale(0.92);
-      background: var(--surface-subtle);
+    .nav-icon-btn:active {
+      opacity: 0.5;
+      transform: scale(0.94);
     }
 
-    /* Views */
+    /* Main Column (iPhone-native width, centered cleanly if opened on larger screens) */
+    .ios-content {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px 24px;
+    }
+
     .view {
       display: none;
-      padding: 8px 16px;
-      animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: viewFade var(--dur-med) var(--ease);
     }
 
     .view.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes viewFade {
+      from {
+        opacity: 0.35;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Tab Bar */
-    .tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(60px + var(--safe-bottom));
+    .large-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0 16px;
+    }
+
+    .large-title {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--label);
+    }
+
+    .large-title-meta {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       iOS INSET GROUPED CONTAINERS
+       ========================================================================== */
+    .ios-section {
+      margin-bottom: 24px;
+    }
+
+    .ios-section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 16px 8px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--label-secondary);
+    }
+
+    .ios-section-footer {
+      padding: 8px 16px 0;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+    }
+
+    .ios-group {
       background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding-top: 6px;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.03);
+      border-radius: 0px;
+      overflow: hidden;
     }
 
-    .tab-item {
+    .ios-group-padded {
+      background: var(--surface);
+      border-radius: 0px;
+      padding: 16px;
+    }
+
+    /* Inset Grouped Form Rows (48px touch height, 16px inset hairline) */
+    .ios-row {
+      position: relative;
+      min-height: 48px;
+      padding: 12px 16px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .ios-row + .ios-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 0.5px;
+      background: var(--separator);
+    }
+
+    .ios-row-label {
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--label);
+      flex-shrink: 0;
+    }
+
+    .ios-row-sub {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+      margin-top: 2px;
+    }
+
+    .ios-inline-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 16px;
+      line-height: 21px;
+      text-align: right;
+      color: var(--label);
+    }
+
+    .ios-inline-input::placeholder {
+      color: var(--label-tertiary);
+    }
+
+    .ios-inline-select {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--tint);
+      text-align: right;
+      cursor: pointer;
+    }
+
+    /* Clickable iOS Settings-style Action Row */
+    .ios-action-row {
+      position: relative;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: none;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease);
+    }
+
+    .ios-action-row + .ios-action-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 0.5px;
+      background: var(--separator);
+    }
+
+    .ios-action-row:active {
+      background: var(--row-pressed);
+    }
+
+    .ios-action-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ios-action-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      gap: 3px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      flex: 1;
-      padding-bottom: var(--safe-bottom);
-      transition: color 0.15s ease, transform 0.15s ease;
+      color: var(--tint);
+      flex-shrink: 0;
     }
 
-    .tab-item:active {
-      transform: scale(0.94);
+    .ios-action-title {
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--label);
     }
 
-    .tab-item.active {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .tab-icon {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    h1, h2, h3, h4, .app-title, .modal-title, .day-header {
-      text-wrap: balance;
-    }
-
-    p, .tx-subtitle, .switch-label-sub {
-      text-wrap: pretty;
-    }
-
-    /* Cards & Form Components */
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: block;
-      letter-spacing: -0.1px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
+    .ios-action-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--label-tertiary);
       font-size: 15px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .ios-action-row.destructive {
+      justify-content: center;
+    }
+
+    .ios-action-row.destructive .ios-action-title {
+      color: var(--red-text);
       font-weight: 500;
-      outline: none;
-      transition: border-color 0.2s, background-color 0.2s;
-      letter-spacing: -0.1px;
     }
 
-    .form-input:focus {
-      border-color: var(--primary);
+    /* ==========================================================================
+       HERO AMOUNT CARD (TAB 1)
+       ========================================================================== */
+    .amount-card {
       background: var(--surface);
+      border-radius: 0px;
+      padding: 16px;
     }
 
-    /* Hero Amount Card (Apple Finance Style) */
-    .hero-amount-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 14px 12px;
-      transition: all 0.2s ease;
-    }
-
-    .hero-amount-card:focus-within {
-      border-color: var(--primary);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px var(--primary-subtle);
-    }
-
-    .hero-amount-row {
+    .amount-input-row {
       display: flex;
       align-items: baseline;
       justify-content: center;
       gap: 6px;
-      padding: 4px 0 10px;
+      padding: 8px 0 4px;
     }
 
     .hero-amount-input {
       border: none;
       background: transparent;
       outline: none;
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      font-size: 40px;
+      line-height: 46px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--label);
       text-align: right;
       width: 100%;
-      max-width: 250px;
-      letter-spacing: -0.8px;
-      font-feature-settings: "tnum";
+      max-width: 240px;
+      font-variant-numeric: tabular-nums;
     }
 
     .hero-amount-input::placeholder {
-      color: var(--text-muted);
-      opacity: 0.3;
+      color: var(--label-tertiary);
     }
 
-    .hero-currency-symbol {
+    .hero-currency {
       font-size: 24px;
-      font-weight: 750;
-      color: var(--text-muted);
+      line-height: 30px;
+      font-weight: 500;
+      color: var(--label-secondary);
       user-select: none;
     }
 
-    /* Money Quick Buttons */
+    .amount-live-hint {
+      text-align: center;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+      padding-bottom: 14px;
+      min-height: 32px;
+    }
+
     .quick-amounts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--separator);
     }
 
-    .btn-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 7px 6px;
-      font-size: 13px;
-      font-weight: 650;
-      color: var(--text);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-      font-feature-settings: "tnum";
-    }
-
-    .btn-chip:active {
-      transform: scale(0.96);
-      background: var(--primary-subtle);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Segmented Control & User Pickers */
-    .segment-group {
-      display: flex;
-      background: var(--surface-subtle);
-      padding: 4px;
-      border-radius: var(--radius-md);
-      gap: 4px;
-      border: 1px solid var(--border);
-    }
-
-    .segment-btn {
-      flex: 1;
-      padding: 9px;
-      border-radius: 9px;
+    .ios-chip-btn {
+      height: 36px;
+      padding: 0 8px;
       border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 650;
-      font-size: 13.5px;
+      border-radius: 0px;
+      background: var(--fill-tertiary);
+      color: var(--label);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .segment-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      font-weight: 750;
-    }
-
-    /* Member Badges & Person Chips */
-    .member-badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: -0.1px;
+      justify-content: center;
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .member-badge.tp {
-      background: var(--tp-bg);
-      color: var(--tp-color);
-      border: 1px solid var(--tp-border);
+    .ios-chip-btn:active {
+      transform: scale(0.97);
+      background: var(--row-pressed);
     }
 
-    .member-badge.xt {
-      background: var(--xt-bg);
-      color: var(--xt-color);
-      border: 1px solid var(--xt-border);
+    /* ==========================================================================
+       MEMBER DOTS, PERSON PICKERS & iOS SEGMENTED CONTROL
+       ========================================================================== */
+    .member-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 0px;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
-    .member-badge.hk {
-      background: var(--hk-bg);
-      color: var(--hk-color);
-      border: 1px solid var(--hk-border);
-    }
+    .member-dot.tp { background: var(--dot-tp); }
+    .member-dot.xt { background: var(--dot-xt); }
+    .member-dot.hk { background: var(--dot-hk); }
 
-    .people-chips {
-      display: flex;
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 6px;
     }
 
-    .person-chip {
-      flex: 1;
-      padding: 10px 8px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 750;
+    .person-btn {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 0px;
+      border: none;
+      background: var(--fill-quaternary);
+      color: var(--label-secondary);
+      font-size: 15px;
+      font-weight: 500;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: all 0.2s ease;
+      gap: 8px;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .person-avatar-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-      transition: transform 0.2s ease;
-      opacity: 0.6;
+    .person-btn .member-dot {
+      opacity: 0.45;
+      transition: opacity var(--dur-fast) var(--ease);
     }
 
-    .person-chip[data-person="TP"] .person-avatar-dot { background: var(--tp-color); }
-    .person-chip[data-person="XT"] .person-avatar-dot { background: var(--xt-color); }
-    .person-chip[data-person="HK"] .person-avatar-dot { background: var(--hk-color); }
-
-    .person-chip[data-person="TP"].active {
-      border-color: var(--tp-color);
-      background: var(--tp-bg);
-      color: var(--tp-color);
-    }
-    .person-chip[data-person="XT"].active {
-      border-color: var(--xt-color);
-      background: var(--xt-bg);
-      color: var(--xt-color);
-    }
-    .person-chip[data-person="HK"].active {
-      border-color: var(--hk-color);
-      background: var(--hk-bg);
-      color: var(--hk-color);
+    .person-btn:active {
+      transform: scale(0.97);
     }
 
-    .person-chip.active .person-avatar-dot {
-      transform: scale(1.3);
+    .person-btn.active {
+      background: var(--tint-subtle);
+      color: var(--tint);
+      font-weight: 600;
+    }
+
+    .person-btn.active .member-dot {
       opacity: 1;
     }
 
-    .split-preset-chips {
+    /* Authentic Apple UISegmentedControl */
+    .ios-segmented {
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
+      background: var(--fill-tertiary);
+      padding: 2px;
+      border-radius: 0px;
+      gap: 2px;
+    }
+
+    .ios-segment-btn {
+      flex: 1;
+      height: 32px;
+      border: none;
+      border-radius: 0px;
+      background: transparent;
+      color: var(--label);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    }
+
+    .ios-segment-btn.active {
+      background: var(--surface-elevated);
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] .ios-segment-btn.active {
+      background: #636366;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
       flex-wrap: wrap;
     }
 
-    .split-preset {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 20px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+    .preset-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 0px;
+      border: none;
+      background: var(--fill-quaternary);
+      color: var(--label-secondary);
+      font-size: 13px;
+      font-weight: 400;
       cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
     }
 
-    .split-preset:active {
-      background: var(--primary-subtle);
-      border-color: var(--primary-border);
-      color: var(--primary);
+    .preset-chip:active {
+      background: var(--tint-subtle);
+      color: var(--tint);
     }
 
     /* Custom Split Inputs */
-    .custom-split-container {
-      margin-top: 10px;
-      padding: 12px;
-      background: var(--surface-subtle);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+    .custom-split-wrap {
+      margin-top: 12px;
+      border-top: 0.5px solid var(--separator);
+      padding-top: 4px;
     }
 
-    .custom-row {
+    .custom-split-row {
+      min-height: 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 12px;
     }
 
-    .custom-row:last-child {
-      margin-bottom: 0;
+    .custom-split-row + .custom-split-row {
+      border-top: 0.5px solid var(--separator);
+    }
+
+    .custom-split-who {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--label);
     }
 
     .custom-input {
-      width: 130px;
+      width: 140px;
+      height: 36px;
       text-align: right;
-      padding: 8px 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      padding: 0 10px;
+      border-radius: 0px;
+      border: none;
+      background: var(--fill-quaternary);
+      font-size: 15px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--label);
+      outline: none;
+    }
+
+    .custom-input:focus {
+      background: var(--fill-tertiary);
     }
 
     .split-diff-alert {
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 8px;
-      padding: 6px 10px;
-      border-radius: 6px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 0px;
       display: none;
+      font-variant-numeric: tabular-nums;
     }
 
     .split-diff-alert.error {
       display: block;
-      background: var(--red-bg);
-      color: var(--red);
+      background: var(--red-subtle);
+      color: var(--red-text);
     }
 
     .split-diff-alert.success {
       display: block;
-      background: var(--green-bg);
-      color: var(--green);
+      background: var(--tint-subtle);
+      color: var(--tint);
     }
 
-    /* Toggle Switch */
-    .switch-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-    }
-
-    .switch-label-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .switch-label-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .toggle-switch {
+    /* ==========================================================================
+       NATIVE iOS UISwitch (51x31)
+       ========================================================================== */
+    .ios-switch {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 28px;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
     }
 
-    .toggle-switch input {
+    .ios-switch input {
       opacity: 0;
       width: 0;
       height: 0;
     }
 
-    .slider {
+    .ios-switch-track {
       position: absolute;
+      inset: 0;
+      border-radius: 0px;
+      background: rgba(120, 120, 128, 0.24);
       cursor: pointer;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: var(--border);
-      transition: .3s;
-      border-radius: 34px;
+      transition: background-color var(--dur-med) var(--ease);
     }
 
-    .slider:before {
-      position: absolute;
+    .ios-switch-track::before {
       content: "";
-      height: 22px;
-      width: 22px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: .3s;
-      border-radius: 50%;
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      left: 2px;
+      top: 2px;
+      border-radius: 0px;
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
+      transition: transform var(--dur-med) var(--ease);
     }
 
-    input:checked + .slider {
-      background: var(--primary);
+    .ios-switch input:checked + .ios-switch-track {
+      background: var(--green);
     }
 
-    input:checked + .slider:before {
+    .ios-switch input:checked + .ios-switch-track::before {
       transform: translateX(20px);
     }
 
-    /* Primary Action Button */
-    .btn-submit {
+    /* Primary & Tinted iOS CTA Buttons */
+    .ios-btn-primary {
       width: 100%;
-      padding: 15px;
-      border-radius: var(--radius-md);
+      height: 50px;
+      padding: 0 20px;
       border: none;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
+      border-radius: 0px;
+      background: var(--tint);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(67, 56, 202, 0.25);
-      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .btn-submit:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-submit:active {
+    .ios-btn-primary:active {
+      background: var(--tint-hover);
       transform: scale(0.985);
-      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.2);
     }
 
-    /* Transaction List (iOS Inset Grouped List Style) */
-    .day-group {
-      margin-bottom: 20px;
+    .ios-btn-tinted {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 0px;
+      background: var(--tint-subtle);
+      color: var(--tint);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .day-header {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      padding-left: 12px;
-      letter-spacing: -0.1px;
+    .ios-btn-tinted:active {
+      opacity: 0.72;
+      transform: scale(0.985);
     }
 
-    .tx-list-card {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
+    /* ==========================================================================
+       TAB 2: iOS INSET GROUPED TRANSACTION LIST (Zero Red Bleed)
+       ========================================================================== */
     .tx-item-wrapper {
       position: relative;
       overflow: hidden;
+      background: transparent;
+    }
+
+    .tx-item-wrapper + .tx-item-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 0.5px;
+      background: var(--separator);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .tx-item-wrapper.swiping {
       background: var(--red);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tx-item-wrapper:last-child {
-      border-bottom: none;
-    }
-
-    .tx-item {
-      background: var(--surface);
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-      transition: transform 0.2s ease-out;
-      cursor: pointer;
     }
 
     .tx-delete-btn {
@@ -723,605 +823,960 @@
       bottom: 0;
       width: 80px;
       background: var(--red);
-      color: white;
+      color: #FFFFFF;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      border: none;
       cursor: pointer;
       z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease);
+    }
+
+    .tx-item-wrapper.swiping .tx-delete-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tx-item {
+      position: relative;
+      z-index: 2;
+      min-height: 60px;
+      padding: 12px 16px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform var(--dur-med) var(--ease), background-color var(--dur-fast) var(--ease);
+    }
+
+    .tx-item:active {
+      background: var(--row-pressed);
     }
 
     .tx-info {
       flex: 1;
-      padding-right: 12px;
+      min-width: 0;
     }
 
     .tx-title {
-      font-size: 15px;
-      font-weight: 650;
-      color: var(--text);
-      margin-bottom: 2px;
-      letter-spacing: -0.2px;
-      line-height: 1.3;
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 500;
+      color: var(--label);
     }
 
-    .tx-subtitle {
+    .tx-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+    }
+
+    .tx-payer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+      color: var(--label);
+    }
+
+    .tx-note-line {
+      margin-top: 2px;
       font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-      letter-spacing: -0.1px;
+      line-height: 16px;
+      color: var(--label-tertiary);
     }
 
-    .tx-amount {
-      text-align: right;
-      padding-left: 8px;
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .tx-amount-val {
-      font-size: 15px;
-      font-weight: 750;
-      color: var(--text);
-      letter-spacing: -0.3px;
-      font-feature-settings: "tnum";
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 600;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    .tx-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 4px;
-      letter-spacing: 0.1px;
+    .chevron {
+      color: var(--label-tertiary);
+      flex-shrink: 0;
     }
 
-    .tag-settled {
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .tag-unsettled {
-      background: var(--primary-subtle);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-    }
-
-    /* Summary / Settlement View */
-    .balance-card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .person-balance-box {
+    /* ==========================================================================
+       TAB 3: APPLE WALLET / iOS SUMMARY
+       ========================================================================== */
+    .summary-hero {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 8px 12px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      transition: all 0.2s ease;
+      border-radius: 0px;
+      overflow: hidden;
     }
 
-    .person-balance-box.tp { border-top: 3.5px solid var(--tp-color); }
-    .person-balance-box.xt { border-top: 3.5px solid var(--xt-color); }
-    .person-balance-box.hk { border-top: 3.5px solid var(--hk-color); }
-
-    .p-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      margin-bottom: 5px;
-    }
-
-    .p-name {
-      font-size: 15px;
-      font-weight: 750;
-      letter-spacing: -0.2px;
-    }
-
-    .p-net {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      font-feature-settings: "tnum";
-    }
-
-    .p-detail {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.35;
-      font-feature-settings: "tnum";
-    }
-
-    .val-positive { color: var(--green); }
-    .val-negative { color: var(--red); }
-    .val-neutral { color: var(--text-muted); }
-
-    /* Transfer plan box */
-    .transfer-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+    .summary-hero-top {
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-md);
     }
 
-    .transfer-step {
+    .summary-kicker {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      margin-top: 8px;
-      font-size: 14px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+      margin-bottom: 4px;
+    }
+
+    .summary-total {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      font-size: 32px;
+      line-height: 38px;
       font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
     }
 
-    .transfer-arrow {
-      color: var(--primary);
-      font-size: 16px;
+    .share-bar-track {
+      height: 8px;
+      border-radius: 0px;
+      background: var(--fill-tertiary);
+      display: flex;
+      gap: 2px;
+      overflow: hidden;
+      margin-top: 14px;
     }
 
-    /* Action buttons in summary */
-    .summary-actions {
+    .share-bar-seg {
+      height: 100%;
+    }
+
+    .share-bar-seg.tp { background: var(--dot-tp); }
+    .share-bar-seg.xt { background: var(--dot-xt); }
+    .share-bar-seg.hk { background: var(--dot-hk); }
+
+    .share-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .share-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-hero-bottom {
+      padding: 16px;
+      border-top: 0.5px solid var(--separator);
+    }
+
+    .transfer-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .transfer-head-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--label);
+    }
+
+    .transfer-head-sub {
+      font-size: 12px;
+      color: var(--label-secondary);
+    }
+
+    .transfer-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .btn-secondary {
-      width: 100%;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+    .transfer-step {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 0px;
+      background: var(--fill-quaternary);
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .transfer-route {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--label);
     }
 
-    .btn-secondary:active {
-      background: var(--surface-subtle);
+    .transfer-who {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-danger {
-      color: var(--red);
-      border-color: rgba(239, 68, 68, 0.2);
+    .transfer-amount {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--tint);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    /* Modal */
-    .modal-backdrop {
+    .transfer-balanced {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 0px;
+      background: var(--fill-quaternary);
+      font-size: 14px;
+      color: var(--label-secondary);
+    }
+
+    .transfer-balanced svg {
+      color: var(--green-text);
+      flex-shrink: 0;
+    }
+
+    /* Member Balance Inset Rows */
+    .member-balance-row {
+      min-height: 56px;
+    }
+
+    .member-balance-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .member-balance-name {
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 600;
+      color: var(--label);
+    }
+
+    .member-balance-sub {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .member-balance-net {
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .val-positive { color: var(--green-text); }
+    .val-negative { color: var(--red-text); }
+    .val-neutral { color: var(--label-secondary); }
+
+    /* ==========================================================================
+       iOS BOTTOM TAB BAR (Frosted Glass, 49pt + Safe Area)
+       ========================================================================== */
+    .ios-tab-bar {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--tabbar-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 0.5px solid var(--separator);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .ios-tab-bar-inner {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      height: 50px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+    }
+
+    .tab-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--label-tertiary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      line-height: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .tab-item.active {
+      color: var(--tint);
+    }
+
+    .tab-item:active {
+      opacity: 0.6;
+    }
+
+    /* ==========================================================================
+       iOS BOTTOM SHEETS (Rounded Top + Grabber Handle)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
       z-index: 100;
+      background: rgba(0, 0, 0, 0.42);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .modal-backdrop.active {
+    .sheet-backdrop.active {
       display: flex;
     }
 
-    .modal-content {
-      background: var(--surface);
+    .sheet-content {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 24px 24px 0 0;
-      padding: 24px 20px calc(20px + var(--safe-bottom));
-      box-shadow: 0 -4px 24px rgba(0,0,0,0.2);
-      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      background: var(--bg);
+      border-radius: 0px;
+      padding: 8px 16px calc(24px + var(--safe-bottom));
+      animation: sheetSlideUp 280ms var(--ease);
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+    @keyframes sheetSlideUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
     }
 
-    .modal-header {
+    .sheet-grabber {
+      width: 36px;
+      height: 5px;
+      border-radius: 0px;
+      background: var(--label-tertiary);
+      opacity: 0.55;
+      margin: 0 auto 12px;
+    }
+
+    .sheet-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 16px;
     }
 
-    .modal-title {
-      font-size: 18px;
-      font-weight: 800;
+    .sheet-title {
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--label);
     }
 
-    .btn-close {
-      background: var(--surface-subtle);
-      border: none;
+    .sheet-close-btn {
       width: 30px;
       height: 30px;
-      border-radius: 50%;
-      color: var(--text-muted);
-      font-size: 16px;
+      border-radius: 0px;
+      border: none;
+      background: var(--fill-tertiary);
+      color: var(--label-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      top: calc(var(--safe-top) + 60px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: rgba(15, 23, 42, 0.9);
-      color: white;
-      padding: 10px 18px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    .sheet-close-btn:active {
+      opacity: 0.6;
     }
 
-    .toast.show {
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .ios-btn-danger-tinted {
+      height: 50px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 0px;
+      background: var(--red-subtle);
+      color: var(--red-text);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ios-btn-danger-tinted:active {
+      opacity: 0.72;
+    }
+
+    /* Archive History Items */
+    .archive-card {
+      background: var(--surface);
+      border-radius: 0px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .archive-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .archive-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--label);
+    }
+
+    .archive-date {
+      font-size: 12px;
+      color: var(--label-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .archive-total {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .archive-detail-list {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--separator);
+    }
+
+    .archive-tx-row {
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .archive-tx-row + .archive-tx-row {
+      border-top: 0.5px solid var(--separator);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border-radius: 0px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .empty-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--label);
+      margin-bottom: 4px;
+    }
+
+    .empty-sub {
+      font-size: 14px;
+      color: var(--label-secondary);
+    }
+
+    /* iOS Floating HUD Toast */
+    .ios-toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 200;
+      background: rgba(28, 28, 30, 0.92);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 0px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      transition: opacity var(--dur-med) var(--ease), transform var(--dur-med) var(--ease);
+    }
+
+    [data-theme="dark"] .ios-toast {
+      background: rgba(242, 242, 247, 0.94);
+      color: #000000;
+    }
+
+    .ios-toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-state-icon {
-      font-size: 40px;
-      margin-bottom: 10px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top App Bar -->
-  <header>
-    <div class="app-title">
-      <span>Tiền Phòng</span>
-      <span class="app-title-badge">TP, XT & HK</span>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="btnThemeToggle" title="Đổi giao diện" aria-label="Đổi giao diện">
-        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+  <!-- iOS Navigation Bar -->
+  <header class="ios-navbar">
+    <div class="ios-navbar-inner">
+      <div class="nav-context">
+        <span>Tiền Phòng</span>
+        <span class="nav-context-sep">·</span>
+        <span>TP, XT, HK</span>
+      </div>
+      <button class="nav-icon-btn" id="btnThemeToggle" type="button" title="Đổi giao diện sáng tối" aria-label="Đổi giao diện sáng tối"></button>
     </div>
   </header>
 
-  <!-- TAB 1: NHẬP CHI TIÊU -->
-  <main id="tabAdd" class="view active">
-    <div class="card">
+  <div class="ios-content">
+
+    <!-- TAB 1: NHẬP CHI TIÊU -->
+    <main id="tabAdd" class="view active">
+      <div class="large-title-row">
+        <h1 class="large-title">Nhập chi tiêu</h1>
+        <span class="large-title-meta" id="addCycleMeta">Kỳ hiện tại</span>
+      </div>
+
       <form id="txForm">
-        <!-- Ngày & Khoản mục -->
-        <div class="form-group">
-          <label class="form-label">Ngày chi</label>
-          <input type="date" id="txDate" class="form-input" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Tên khoản chi</label>
-          <input type="text" id="txName" class="form-input" placeholder="Ví dụ: Đi chợ, tiền nước, dầu ăn..." required>
-        </div>
-
-        <!-- Số tiền chi tiêu Hero Input & Nút bấm nhanh -->
-        <div class="form-group">
-          <label class="form-label">Số tiền</label>
-          <div class="hero-amount-card">
-            <div class="hero-amount-row">
+        <!-- Nhóm 1: Số tiền -->
+        <div class="ios-section">
+          <div class="amount-card">
+            <div class="amount-input-row">
               <input type="text" inputmode="numeric" id="txAmount" class="hero-amount-input" placeholder="0" required autocomplete="off">
-              <span class="hero-currency-symbol">₫</span>
+              <span class="hero-currency">₫</span>
             </div>
+            <div class="amount-live-hint" id="liveSplitHint">Chia đều 3 người · 0 ₫ / người</div>
             <div class="quick-amounts">
-              <button type="button" class="btn-chip" onclick="addAmountZeros()">+000 ₫</button>
-              <button type="button" class="btn-chip" onclick="quickAddAmount(50000)">+50k</button>
-              <button type="button" class="btn-chip" onclick="quickAddAmount(100000)">+100k</button>
+              <button type="button" class="ios-chip-btn" onclick="addAmountZeros()">Thêm 000</button>
+              <button type="button" class="ios-chip-btn" onclick="quickAddAmount(50000)">+50.000 ₫</button>
+              <button type="button" class="ios-chip-btn" onclick="quickAddAmount(100000)">+100.000 ₫</button>
             </div>
           </div>
         </div>
 
-        <!-- Người ứng tiền -->
-        <div class="form-group">
-          <label class="form-label">Người trả tiền</label>
-          <div class="people-chips" id="payerSelector">
-            <button type="button" class="person-chip active" data-person="TP">
-              <span class="person-avatar-dot"></span>
-              <span>TP</span>
-            </button>
-            <button type="button" class="person-chip" data-person="XT">
-              <span class="person-avatar-dot"></span>
-              <span>XT</span>
-            </button>
-            <button type="button" class="person-chip" data-person="HK">
-              <span class="person-avatar-dot"></span>
-              <span>HK</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Cách chia -->
-        <div class="form-group">
-          <label class="form-label">Hình thức chia</label>
-          <div class="segment-group">
-            <button type="button" class="segment-btn active" id="btnSplitEqual" onclick="setSplitMode('equal')">Chia đều</button>
-            <button type="button" class="segment-btn" id="btnSplitCustom" onclick="setSplitMode('custom')">Tùy chỉnh</button>
-          </div>
-
-          <!-- Chế độ chia đều: chọn người chịu -->
-          <div id="splitEqualArea" style="margin-top: 10px;">
-            <div class="people-chips" id="equalBeneficiaries">
-              <button type="button" class="person-chip active" data-person="TP">
-                <span class="person-avatar-dot"></span>
-                <span>TP</span>
-              </button>
-              <button type="button" class="person-chip active" data-person="XT">
-                <span class="person-avatar-dot"></span>
-                <span>XT</span>
-              </button>
-              <button type="button" class="person-chip active" data-person="HK">
-                <span class="person-avatar-dot"></span>
-                <span>HK</span>
-              </button>
-            </div>
-            <!-- Preset chọn nhanh -->
-            <div class="split-preset-chips">
-              <span class="split-preset" onclick="setBeneficiaries(['TP','XT','HK'])">Cả 3 người</span>
-              <span class="split-preset" onclick="setBeneficiaries(['XT','TP'])">Chỉ XT + TP</span>
-              <span class="split-preset" onclick="setBeneficiaries(['XT'])">Chỉ riêng XT</span>
-              <span class="split-preset" onclick="setBeneficiaries(['HK'])">Chỉ riêng HK</span>
-              <span class="split-preset" onclick="setBeneficiaries(['TP'])">Chỉ riêng TP</span>
-            </div>
-          </div>
-
-          <!-- Chế độ chia tùy chỉnh -->
-          <div id="splitCustomArea" class="custom-split-container" style="display: none;">
-            <div class="custom-row">
-              <span>Phần TP:</span>
-              <input type="text" inputmode="numeric" id="customTP" class="custom-input" placeholder="0" oninput="formatAndValidateCustom()">
-            </div>
-            <div class="custom-row">
-              <span>Phần XT:</span>
-              <input type="text" inputmode="numeric" id="customXT" class="custom-input" placeholder="0" oninput="formatAndValidateCustom()">
-            </div>
-            <div class="custom-row">
-              <span>Phần HK:</span>
-              <input type="text" inputmode="numeric" id="customHK" class="custom-input" placeholder="0" oninput="formatAndValidateCustom()">
-            </div>
-            <div id="customSplitFeedback" class="split-diff-alert"></div>
-          </div>
-        </div>
-
-        <!-- Trạng thái đã tất toán riêng -->
-        <div class="form-group">
-          <div class="switch-row">
-            <div>
-              <div class="switch-label-title">Đã tự thanh toán</div>
-              <div class="switch-label-sub">Không tính vào công nợ chung của phòng</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="txIsSettled">
-              <span class="slider"></span>
+        <!-- Nhóm 2: Thông tin khoản chi (iOS Inset Grouped Form) -->
+        <div class="ios-section">
+          <div class="ios-section-header"><span>Chi tiết khoản chi</span></div>
+          <div class="ios-group">
+            <label class="ios-row" for="txName">
+              <span class="ios-row-label">Khoản mục</span>
+              <input type="text" id="txName" class="ios-inline-input" placeholder="Đi chợ, bình nước" required>
+            </label>
+            <label class="ios-row" for="txDate">
+              <span class="ios-row-label">Ngày chi</span>
+              <input type="date" id="txDate" class="ios-inline-input tabular" required>
+            </label>
+            <label class="ios-row" for="txNote">
+              <span class="ios-row-label">Ghi chú</span>
+              <input type="text" id="txNote" class="ios-inline-input" placeholder="Tùy chọn">
             </label>
           </div>
         </div>
 
-        <!-- Ghi chú -->
-        <div class="form-group">
-          <label class="form-label">Ghi chú</label>
-          <input type="text" id="txNote" class="form-input" placeholder="Ghi chú thêm nếu cần...">
+        <!-- Nhóm 3: Người ứng & Hình thức chia -->
+        <div class="ios-section">
+          <div class="ios-section-header"><span>Người ứng tiền</span></div>
+          <div class="ios-group-padded">
+            <div class="people-grid" id="payerSelector">
+              <button type="button" class="person-btn active" data-person="TP">
+                <span class="member-dot tp"></span>
+                <span>TP</span>
+              </button>
+              <button type="button" class="person-btn" data-person="XT">
+                <span class="member-dot xt"></span>
+                <span>XT</span>
+              </button>
+              <button type="button" class="person-btn" data-person="HK">
+                <span class="member-dot hk"></span>
+                <span>HK</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <button type="submit" class="btn-submit">Thêm khoản chi</button>
+        <div class="ios-section">
+          <div class="ios-section-header"><span>Hình thức chia</span></div>
+          <div class="ios-group-padded">
+            <div class="ios-segmented">
+              <button type="button" class="ios-segment-btn active" id="btnSplitEqual" onclick="setSplitMode('equal')">Chia đều</button>
+              <button type="button" class="ios-segment-btn" id="btnSplitCustom" onclick="setSplitMode('custom')">Tùy chỉnh</button>
+            </div>
+
+            <!-- Chia đều -->
+            <div id="splitEqualArea" style="margin-top: 12px;">
+              <div class="people-grid" id="equalBeneficiaries">
+                <button type="button" class="person-btn active" data-person="TP">
+                  <span class="member-dot tp"></span>
+                  <span>TP</span>
+                </button>
+                <button type="button" class="person-btn active" data-person="XT">
+                  <span class="member-dot xt"></span>
+                  <span>XT</span>
+                </button>
+                <button type="button" class="person-btn active" data-person="HK">
+                  <span class="member-dot hk"></span>
+                  <span>HK</span>
+                </button>
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-chip" onclick="setBeneficiaries(['TP','XT','HK'])">Cả 3 người</button>
+                <button type="button" class="preset-chip" onclick="setBeneficiaries(['XT','TP'])">Chỉ XT + TP</button>
+                <button type="button" class="preset-chip" onclick="setBeneficiaries(['XT'])">Chỉ riêng XT</button>
+                <button type="button" class="preset-chip" onclick="setBeneficiaries(['HK'])">Chỉ riêng HK</button>
+                <button type="button" class="preset-chip" onclick="setBeneficiaries(['TP'])">Chỉ riêng TP</button>
+              </div>
+            </div>
+
+            <!-- Tùy chỉnh -->
+            <div id="splitCustomArea" class="custom-split-wrap" style="display: none;">
+              <div class="custom-split-row">
+                <span class="custom-split-who"><span class="member-dot tp"></span>TP</span>
+                <input type="text" inputmode="numeric" id="customTP" class="custom-input" placeholder="0">
+              </div>
+              <div class="custom-split-row">
+                <span class="custom-split-who"><span class="member-dot xt"></span>XT</span>
+                <input type="text" inputmode="numeric" id="customXT" class="custom-input" placeholder="0">
+              </div>
+              <div class="custom-split-row">
+                <span class="custom-split-who"><span class="member-dot hk"></span>HK</span>
+                <input type="text" inputmode="numeric" id="customHK" class="custom-input" placeholder="0">
+              </div>
+              <div id="customSplitFeedback" class="split-diff-alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 4: Tùy chọn tất toán -->
+        <div class="ios-section">
+          <div class="ios-group">
+            <div class="ios-row">
+              <div>
+                <div class="ios-row-label">Đã tự thanh toán</div>
+                <div class="ios-row-sub">Không tính vào công nợ chung</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="txIsSettled">
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="ios-btn-primary">Lưu khoản chi</button>
       </form>
-    </div>
-  </main>
+    </main>
 
-  <!-- TAB 2: DANH SÁCH CHI TIÊU -->
-  <section id="tabList" class="view">
-    <div id="transactionListContainer"></div>
-  </section>
+    <!-- TAB 2: SỔ CHI TIÊU -->
+    <section id="tabList" class="view">
+      <div class="large-title-row">
+        <h2 class="large-title">Sổ chi tiêu</h2>
+        <span class="large-title-meta" id="listHeaderMeta">0 khoản</span>
+      </div>
+      <div id="transactionListContainer"></div>
+    </section>
 
-  <!-- TAB 3: TỔNG HỢP & CÔNG NỢ -->
-  <section id="tabSummary" class="view">
-    <!-- Thống kê 3 người -->
-    <div class="balance-card-grid">
-      <div class="person-balance-box tp">
-        <div class="p-header">
-          <span class="member-badge tp">TP</span>
+    <!-- TAB 3: TỔNG HỢP -->
+    <section id="tabSummary" class="view">
+      <div class="large-title-row">
+        <h2 class="large-title">Tổng hợp</h2>
+        <span class="large-title-meta" id="summaryHeaderMeta">0 khoản chung</span>
+      </div>
+
+      <!-- Thẻ tổng chi & chuyển khoản bù trừ -->
+      <div class="ios-section">
+        <div class="summary-hero">
+          <div class="summary-hero-top">
+            <div class="summary-kicker">
+              <span>Tổng chi chung kỳ này</span>
+              <span class="tabular" id="slipTxCount">0 khoản</span>
+            </div>
+            <div class="summary-total" id="slipTotalSpent">0 ₫</div>
+
+            <div class="share-bar-track">
+              <div class="share-bar-seg tp" id="barTP" style="flex: 1;"></div>
+              <div class="share-bar-seg xt" id="barXT" style="flex: 1;"></div>
+              <div class="share-bar-seg hk" id="barHK" style="flex: 1;"></div>
+            </div>
+            <div class="share-legend">
+              <span class="share-legend-item"><span class="member-dot tp"></span><span>TP ứng <span id="legendPaidTP">0 ₫</span></span></span>
+              <span class="share-legend-item"><span class="member-dot xt"></span><span>XT ứng <span id="legendPaidXT">0 ₫</span></span></span>
+              <span class="share-legend-item"><span class="member-dot hk"></span><span>HK ứng <span id="legendPaidHK">0 ₫</span></span></span>
+            </div>
+          </div>
+
+          <div class="summary-hero-bottom">
+            <div class="transfer-head">
+              <span class="transfer-head-title">Chuyển khoản bù trừ</span>
+              <span class="transfer-head-sub">Cân bằng cả phòng</span>
+            </div>
+            <div class="transfer-list" id="transferStepsContainer"></div>
+            <button type="button" class="ios-btn-tinted" onclick="copyDebtSummary()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Sao chép gửi Zalo</span>
+            </button>
+          </div>
         </div>
-        <div class="p-net" id="netTP">0 ₫</div>
-        <div class="p-detail">Ứng: <span id="paidTP">0</span><br>Tiêu: <span id="consumedTP">0</span></div>
       </div>
-      <div class="person-balance-box xt">
-        <div class="p-header">
-          <span class="member-badge xt">XT</span>
+
+      <!-- Cân đối từng người (iOS Inset Grouped List) -->
+      <div class="ios-section">
+        <div class="ios-section-header"><span>Cân đối thành viên</span></div>
+        <div class="ios-group">
+          <div class="ios-row member-balance-row">
+            <div class="member-balance-left">
+              <span class="member-dot tp"></span>
+              <div>
+                <div class="member-balance-name">TP</div>
+                <div class="member-balance-sub">Ứng <span id="paidTP">0 ₫</span> · Tiêu <span id="consumedTP">0 ₫</span></div>
+              </div>
+            </div>
+            <div class="member-balance-net val-neutral" id="netTP">0 ₫</div>
+          </div>
+          <div class="ios-row member-balance-row">
+            <div class="member-balance-left">
+              <span class="member-dot xt"></span>
+              <div>
+                <div class="member-balance-name">XT</div>
+                <div class="member-balance-sub">Ứng <span id="paidXT">0 ₫</span> · Tiêu <span id="consumedXT">0 ₫</span></div>
+              </div>
+            </div>
+            <div class="member-balance-net val-neutral" id="netXT">0 ₫</div>
+          </div>
+          <div class="ios-row member-balance-row">
+            <div class="member-balance-left">
+              <span class="member-dot hk"></span>
+              <div>
+                <div class="member-balance-name">HK</div>
+                <div class="member-balance-sub">Ứng <span id="paidHK">0 ₫</span> · Tiêu <span id="consumedHK">0 ₫</span></div>
+              </div>
+            </div>
+            <div class="member-balance-net val-neutral" id="netHK">0 ₫</div>
+          </div>
         </div>
-        <div class="p-net" id="netXT">0 ₫</div>
-        <div class="p-detail">Ứng: <span id="paidXT">0</span><br>Tiêu: <span id="consumedXT">0</span></div>
       </div>
-      <div class="person-balance-box hk">
-        <div class="p-header">
-          <span class="member-badge hk">HK</span>
+
+      <!-- Quản lý kỳ sổ (iOS Settings-style Inset Grouped Actions) -->
+      <div class="ios-section">
+        <div class="ios-section-header"><span>Kỳ sổ</span></div>
+        <div class="ios-group">
+          <button type="button" class="ios-action-row" onclick="settleCurrentCycle()">
+            <span class="ios-action-left">
+              <span class="ios-action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </span>
+              <span class="ios-action-title">Chốt sổ kỳ này</span>
+            </span>
+            <span class="ios-action-right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </button>
+          <button type="button" class="ios-action-row" onclick="showArchiveHistory()">
+            <span class="ios-action-left">
+              <span class="ios-action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span class="ios-action-title">Lịch sử chốt sổ</span>
+            </span>
+            <span class="ios-action-right">
+              <span id="archiveCountBadge"></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </button>
         </div>
-        <div class="p-net" id="netHK">0 ₫</div>
-        <div class="p-detail">Ứng: <span id="paidHK">0</span><br>Tiêu: <span id="consumedHK">0</span></div>
       </div>
-    </div>
 
-    <!-- Phương án chuyển khoản tối ưu -->
-    <div class="transfer-box">
-      <div style="font-weight: 750; font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        <span>Chuyển khoản bù trừ</span>
+      <!-- Sao lưu & khôi phục -->
+      <div class="ios-section">
+        <div class="ios-section-header"><span>Sao lưu dữ liệu</span></div>
+        <div class="ios-group">
+          <button type="button" class="ios-action-row" onclick="exportDataJSON()">
+            <span class="ios-action-left">
+              <span class="ios-action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+              </span>
+              <span class="ios-action-title">Xuất lưu Drive / Tệp</span>
+            </span>
+            <span class="ios-action-right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </button>
+          <button type="button" class="ios-action-row" onclick="triggerImportJSON()">
+            <span class="ios-action-left">
+              <span class="ios-action-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </span>
+              <span class="ios-action-title">Khôi phục từ tệp</span>
+            </span>
+            <span class="ios-action-right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
+          </button>
+        </div>
+        <div class="ios-section-footer">Lưu tệp JSON vào Google Drive hoặc ứng dụng Tệp trên iPhone</div>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
       </div>
-      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">
-        Thanh toán để cân bằng số dư cả phòng
-      </div>
-      <div id="transferStepsContainer"></div>
-    </div>
 
-    <!-- Hành động chốt sổ & xem lịch sử -->
-    <div class="summary-actions" style="margin-bottom: 24px;">
-      <button class="btn-secondary" onclick="copyDebtSummary()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        <span>Sao chép gửi Zalo</span>
+      <!-- Thao tác xóa tách riêng theo chuẩn iOS Settings -->
+      <div class="ios-section">
+        <div class="ios-group">
+          <button type="button" class="ios-action-row destructive" onclick="resetAllData()">
+            <span class="ios-action-title">Xóa tất cả dữ liệu</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- iOS Translucent Bottom Tab Bar -->
+  <nav class="ios-tab-bar" aria-label="Điều hướng">
+    <div class="ios-tab-bar-inner">
+      <button class="tab-item active" type="button" data-tab="tabAdd" onclick="switchTab('tabAdd')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        <span>Nhập</span>
       </button>
-      <button class="btn-secondary" onclick="settleCurrentCycle()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span>Chốt sổ kỳ này</span>
+      <button class="tab-item" type="button" data-tab="tabList" onclick="switchTab('tabList')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Sổ chi</span>
       </button>
-      <button class="btn-secondary" onclick="showArchiveHistory()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-        <span>Lịch sử chốt sổ</span>
-      </button>
-      <button class="btn-secondary btn-danger" onclick="resetAllData()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-        <span>Xóa tất cả dữ liệu</span>
+      <button class="tab-item" type="button" data-tab="tabSummary" onclick="switchTab('tabSummary')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="14" x2="13" y2="14"></line></svg>
+        <span>Tổng hợp</span>
       </button>
     </div>
-
-    <!-- Khu vực Sao lưu & An toàn dữ liệu riêng biệt -->
-    <div class="card" style="border: 1px solid var(--border); background: var(--surface-subtle); padding: 16px;">
-      <div style="font-weight: 750; font-size: 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-        <span>Sao lưu & Khôi phục</span>
-      </div>
-      <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
-        Lưu file sao lưu vào Google Drive hoặc Tệp trên máy.
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <button class="btn-secondary" style="flex: 1; padding: 10px 8px; font-size: 13px;" onclick="exportDataJSON()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          <span>Xuất lưu Drive</span>
-        </button>
-        <button class="btn-secondary" style="flex: 1; padding: 10px 8px; font-size: 13px;" onclick="triggerImportJSON()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>Khôi phục</span>
-        </button>
-      </div>
-      <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="handleFileImport(event)">
-    </div>
-  </section>
-
-  <!-- Navigation Tab Bar -->
-  <nav class="tab-bar">
-    <button class="tab-item active" onclick="switchTab('tabAdd')">
-      <span class="tab-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-      </span>
-      <span>Nhập</span>
-    </button>
-    <button class="tab-item" onclick="switchTab('tabList')">
-      <span class="tab-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-      </span>
-      <span>Danh sách</span>
-    </button>
-    <button class="tab-item" onclick="switchTab('tabSummary')">
-      <span class="tab-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-      </span>
-      <span>Tổng hợp</span>
-    </button>
   </nav>
 
-  <!-- Edit Transaction Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <div class="modal-title">Chỉnh sửa khoản chi</div>
-        <button class="btn-close" onclick="closeEditModal()" aria-label="Đóng">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  <!-- iOS Sheet: Chỉnh sửa khoản chi -->
+  <div class="sheet-backdrop" id="editModal">
+    <div class="sheet-content">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Chỉnh sửa khoản chi</div>
+        <button class="sheet-close-btn" type="button" onclick="closeEditModal()" aria-label="Đóng">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <form id="editForm">
         <input type="hidden" id="editId">
-        <div class="form-group">
-          <label class="form-label">Ngày chi</label>
-          <input type="date" id="editDate" class="form-input" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Tên khoản chi</label>
-          <input type="text" id="editName" class="form-input" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Số tiền</label>
-          <input type="text" inputmode="numeric" id="editAmount" class="form-input" required style="font-weight: 800; color: var(--primary);">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Người trả</label>
-          <select id="editPayer" class="form-input" style="font-weight: 700;">
-            <option value="TP">TP</option>
-            <option value="XT">XT</option>
-            <option value="HK">HK</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <div class="switch-row">
-            <div>
-              <div class="switch-label-title">Đã tự thanh toán</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="editIsSettled">
-              <span class="slider"></span>
+        <div class="ios-section" style="margin-bottom: 16px;">
+          <div class="ios-group">
+            <label class="ios-row" for="editName">
+              <span class="ios-row-label">Khoản mục</span>
+              <input type="text" id="editName" class="ios-inline-input" required>
+            </label>
+            <label class="ios-row" for="editAmount">
+              <span class="ios-row-label">Số tiền</span>
+              <input type="text" inputmode="numeric" id="editAmount" class="ios-inline-input tabular" style="font-weight: 600; color: var(--tint);" required>
+            </label>
+            <label class="ios-row" for="editDate">
+              <span class="ios-row-label">Ngày chi</span>
+              <input type="date" id="editDate" class="ios-inline-input tabular" required>
+            </label>
+            <label class="ios-row" for="editPayer">
+              <span class="ios-row-label">Người ứng</span>
+              <select id="editPayer" class="ios-inline-select">
+                <option value="TP">TP</option>
+                <option value="XT">XT</option>
+                <option value="HK">HK</option>
+              </select>
+            </label>
+            <label class="ios-row" for="editNote">
+              <span class="ios-row-label">Ghi chú</span>
+              <input type="text" id="editNote" class="ios-inline-input" placeholder="Tùy chọn">
             </label>
           </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Ghi chú</label>
-          <input type="text" id="editNote" class="form-input">
+
+        <div class="ios-section" style="margin-bottom: 16px;">
+          <div class="ios-group">
+            <div class="ios-row">
+              <span class="ios-row-label">Đã tự thanh toán</span>
+              <label class="ios-switch">
+                <input type="checkbox" id="editIsSettled">
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+          </div>
         </div>
-        <div style="display: flex; gap: 10px; margin-top: 20px;">
-          <button type="button" class="btn-secondary btn-danger" style="flex: 1;" onclick="deleteTransactionFromModal()">Xóa</button>
-          <button type="submit" class="btn-submit" style="flex: 2;">Cập nhật</button>
+
+        <div class="sheet-actions">
+          <button type="button" class="ios-btn-danger-tinted" style="flex: 1;" onclick="deleteTransactionFromModal()">Xóa</button>
+          <button type="submit" class="ios-btn-primary" style="flex: 2;">Cập nhật</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Archive History Modal -->
-  <div class="modal-backdrop" id="archiveModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <div class="modal-title">Lịch sử các kỳ đã chốt</div>
-        <button class="btn-close" onclick="closeArchiveModal()" aria-label="Đóng">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  <!-- iOS Sheet: Lịch sử chốt sổ -->
+  <div class="sheet-backdrop" id="archiveModal">
+    <div class="sheet-content">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Lịch sử chốt sổ</div>
+        <button class="sheet-close-btn" type="button" onclick="closeArchiveModal()" aria-label="Đóng">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <div id="archiveListContainer"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast"></div>
+  <!-- iOS HUD Toast -->
+  <div id="toast" class="ios-toast" role="status" aria-live="polite"></div>
 
   <script>
     // --- KHỞI TẠO DỮ LIỆU & LOCAL STORAGE ---
@@ -1393,10 +1848,12 @@
           appState = { transactions: [...INITIAL_TRANSACTIONS], archives: [] };
         }
       } else {
-        // Lần đầu nạp pre-seed data
         appState = { transactions: [...INITIAL_TRANSACTIONS], archives: [] };
         saveState();
+        return;
       }
+      renderList();
+      renderSummary();
     }
 
     function saveState() {
@@ -1408,62 +1865,53 @@
     // --- SERVICE WORKER REGISTRATION ---
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW fail', err));
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // --- DARK MODE THEME HANDLER (APPLE SVG ICONS) ---
-    const MOON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-    const SUN_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    // --- DARK MODE HANDLER ---
+    const MOON_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const SUN_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
 
-    function updateMetaThemeColor(theme) {
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) {
-        meta.setAttribute('content', theme === 'dark' ? '#000000' : '#4338ca');
-      }
+    function applyThemeUI(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('btnThemeToggle');
+      if (btn) btn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#F2F2F7');
+
+      const metaStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaStatus) metaStatus.setAttribute('content', theme === 'dark' ? 'black-translucent' : 'default');
     }
 
     function initTheme() {
       const savedTheme = localStorage.getItem(THEME_KEY);
-      const btn = document.getElementById('btnThemeToggle');
-      if (savedTheme) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        btn.innerHTML = savedTheme === 'dark' ? SUN_SVG : MOON_SVG;
-        updateMetaThemeColor(savedTheme);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyThemeUI(savedTheme);
       } else {
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (prefersDark) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          btn.innerHTML = SUN_SVG;
-          updateMetaThemeColor('dark');
-        } else {
-          btn.innerHTML = MOON_SVG;
-          updateMetaThemeColor('light');
-        }
+        applyThemeUI(prefersDark ? 'dark' : 'light');
       }
 
-      btn.addEventListener('click', () => {
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem(THEME_KEY, next);
-        btn.innerHTML = next === 'dark' ? SUN_SVG : MOON_SVG;
-        updateMetaThemeColor(next);
+        applyThemeUI(next);
       });
     }
 
     // --- ĐIỀU HƯỚNG TAB ---
     function switchTab(tabId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
 
-      document.getElementById(tabId).classList.add('active');
-
-      const tabs = ['tabAdd', 'tabList', 'tabSummary'];
-      const idx = tabs.indexOf(tabId);
-      if (idx !== -1) {
-        document.querySelectorAll('.tab-item')[idx].classList.add('active');
-      }
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
 
       if (tabId === 'tabList') renderList();
       if (tabId === 'tabSummary') renderSummary();
@@ -1479,14 +1927,24 @@
       return parseInt(String(str).replace(/[^0-9]/g, ''), 10) || 0;
     }
 
-    // Input tiền tệ tự format dấu chấm
+    // --- QUẢN LÝ CHIA TIỀN TRONG FORM ---
+    let currentSplitMode = 'equal';
+    let currentPayer = 'TP';
+    let activeBeneficiaries = ['TP', 'XT', 'HK'];
+
     const txAmountInput = document.getElementById('txAmount');
+    const editAmountInput = document.getElementById('editAmount');
+
     txAmountInput.addEventListener('input', (e) => {
       const val = parseVND(e.target.value);
       e.target.value = val ? val.toLocaleString('vi-VN') : '';
-      if (currentSplitMode === 'custom') {
-        formatAndValidateCustom();
-      }
+      if (currentSplitMode === 'custom') formatAndValidateCustom();
+      updateLiveSplitHint();
+    });
+
+    editAmountInput.addEventListener('input', (e) => {
+      const val = parseVND(e.target.value);
+      e.target.value = val ? val.toLocaleString('vi-VN') : '';
     });
 
     function addAmountZeros() {
@@ -1495,6 +1953,7 @@
       if (val === 0) val = 10000;
       txAmountInput.value = val.toLocaleString('vi-VN');
       if (currentSplitMode === 'custom') formatAndValidateCustom();
+      updateLiveSplitHint();
     }
 
     function quickAddAmount(extra) {
@@ -1502,24 +1961,43 @@
       val += extra;
       txAmountInput.value = val.toLocaleString('vi-VN');
       if (currentSplitMode === 'custom') formatAndValidateCustom();
+      updateLiveSplitHint();
     }
 
-    // --- QUẢN LÝ CHIA TIỀN TRONG FORM ---
-    let currentSplitMode = 'equal';
-    let currentPayer = 'TP';
-    let activeBeneficiaries = ['TP', 'XT', 'HK'];
+    function updateLiveSplitHint() {
+      const hintEl = document.getElementById('liveSplitHint');
+      if (!hintEl) return;
 
-    // Payer selector
-    document.querySelectorAll('#payerSelector .person-chip').forEach(btn => {
+      const total = parseVND(txAmountInput.value);
+      if (currentSplitMode === 'custom') {
+        hintEl.textContent = total > 0
+          ? `Chia tùy chỉnh · Tổng ${formatVND(total)}`
+          : 'Chia tùy chỉnh · Nhập phần tiền từng người bên dưới';
+        return;
+      }
+
+      const count = activeBeneficiaries.length;
+      if (total <= 0) {
+        const label = count === 3 ? 'Chia đều 3 người' : `Chia cho ${activeBeneficiaries.join(', ')}`;
+        hintEl.textContent = `${label} · 0 ₫ / người`;
+        return;
+      }
+
+      const shares = calculateEqualSplit(total, activeBeneficiaries, currentPayer);
+      const parts = activeBeneficiaries.map(p => `${p} ${formatVND(shares[p])}`);
+      hintEl.textContent = `${currentPayer} ứng · ${parts.join(' · ')}`;
+    }
+
+    document.querySelectorAll('#payerSelector .person-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#payerSelector .person-chip').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#payerSelector .person-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentPayer = btn.dataset.person;
+        updateLiveSplitHint();
       });
     });
 
-    // Equal Beneficiaries chips
-    document.querySelectorAll('#equalBeneficiaries .person-chip').forEach(btn => {
+    document.querySelectorAll('#equalBeneficiaries .person-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = btn.dataset.person;
         if (activeBeneficiaries.includes(p)) {
@@ -1527,24 +2005,22 @@
             activeBeneficiaries = activeBeneficiaries.filter(x => x !== p);
             btn.classList.remove('active');
           } else {
-            showToast('Phải chọn ít nhất 1 người!');
+            showToast('Cần chọn ít nhất 1 người');
           }
         } else {
           activeBeneficiaries.push(p);
           btn.classList.add('active');
         }
+        updateLiveSplitHint();
       });
     });
 
     function setBeneficiaries(arr) {
       activeBeneficiaries = [...arr];
-      document.querySelectorAll('#equalBeneficiaries .person-chip').forEach(btn => {
-        if (activeBeneficiaries.includes(btn.dataset.person)) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+      document.querySelectorAll('#equalBeneficiaries .person-btn').forEach(btn => {
+        btn.classList.toggle('active', activeBeneficiaries.includes(btn.dataset.person));
       });
+      updateLiveSplitHint();
     }
 
     function setSplitMode(mode) {
@@ -1561,9 +2037,9 @@
         document.getElementById('splitCustomArea').style.display = 'block';
         formatAndValidateCustom();
       }
+      updateLiveSplitHint();
     }
 
-    // Format các ô input tùy chỉnh
     ['customTP', 'customXT', 'customHK'].forEach(id => {
       document.getElementById(id).addEventListener('input', (e) => {
         const val = parseVND(e.target.value);
@@ -1590,25 +2066,24 @@
 
       if (diff === 0) {
         feedback.className = 'split-diff-alert success';
-        feedback.textContent = 'Tổng phân bổ khớp với số tiền gốc (' + formatVND(total) + ')';
+        feedback.textContent = `Đã khớp số tiền gốc (${formatVND(total)})`;
         return true;
       } else if (diff > 0) {
         feedback.className = 'split-diff-alert error';
-        feedback.textContent = 'Còn thiếu ' + formatVND(diff) + ' chưa phân bổ';
+        feedback.textContent = `Còn thiếu ${formatVND(diff)} chưa phân bổ`;
         return false;
       } else {
         feedback.className = 'split-diff-alert error';
-        feedback.textContent = 'Vượt quá ' + formatVND(Math.abs(diff)) + ' so với số tiền gốc';
+        feedback.textContent = `Vượt quá ${formatVND(Math.abs(diff))} so với số tiền gốc`;
         return false;
       }
     }
 
-    // --- THUẬT TOÁN LÀM TRÒN CHIA ĐỀU (ROUND DOWN 100đ, PAYER ĐƯỢC LỢI, NON-PAYERS CHIA ĐỀU PHẦN DƯ) ---
+    // --- THUẬT TOÁN LÀM TRÒN CHIA ĐỀU (ROUND DOWN 100đ, PAYER ĐƯỢC LỢI) ---
     function calculateEqualSplit(totalAmount, beneficiaries, payer) {
       const n = beneficiaries.length;
       if (n === 0) return { TP: 0, XT: 0, HK: 0 };
 
-      // Làm tròn xuống tới 100đ
       const baseShare = Math.floor(totalAmount / n / 100) * 100;
       let shares = { TP: 0, XT: 0, HK: 0 };
 
@@ -1618,8 +2093,6 @@
 
       let remainder = totalAmount - (baseShare * n);
 
-      // Payer được lợi (giữ nguyên baseShare thấp nhất).
-      // Phần dư lẻ sẽ được chia đều lần lượt cho các người còn lại (nonPayers).
       if (remainder > 0) {
         const nonPayers = beneficiaries.filter(p => p !== payer);
         if (nonPayers.length > 0) {
@@ -1634,7 +2107,6 @@
             shares[nonPayers[0]] += remainder;
           }
         } else {
-          // Nếu chỉ có 1 mình payer được chọn
           shares[beneficiaries[0]] += remainder;
         }
       }
@@ -1662,7 +2134,7 @@
         customShares = calculateEqualSplit(amount, activeBeneficiaries, currentPayer);
       } else {
         if (!formatAndValidateCustom()) {
-          showToast('Tổng số tiền chia chưa khớp với số tiền gốc!');
+          showToast('Tổng tiền chia chưa khớp số tiền gốc');
           return;
         }
         customShares = {
@@ -1688,7 +2160,6 @@
       appState.transactions.unshift(newTx);
       saveState();
 
-      // Reset form
       document.getElementById('txName').value = '';
       document.getElementById('txAmount').value = '';
       document.getElementById('txNote').value = '';
@@ -1697,30 +2168,40 @@
       document.getElementById('customHK').value = '';
       document.getElementById('txIsSettled').checked = false;
       document.getElementById('customSplitFeedback').className = 'split-diff-alert';
+      updateLiveSplitHint();
 
-      showToast('Đã lưu khoản chi tiêu thành công!');
+      showToast('Đã lưu khoản chi');
       switchTab('tabList');
     });
 
-    // --- HIỂN THỊ DANH SÁCH CHI TIÊU NHÓM THEO NGÀY ---
+    // --- HIỂN THỊ SỔ CHI TIÊU (iOS INSET GROUPED) ---
     function renderList() {
       const container = document.getElementById('transactionListContainer');
+      const totalCount = appState.transactions.length;
+      const totalCycleSum = appState.transactions.reduce((acc, tx) => acc + (tx.amount || 0), 0);
+
+      const listMeta = document.getElementById('listHeaderMeta');
+      if (listMeta) {
+        listMeta.textContent = totalCount > 0 ? `${totalCount} khoản · ${formatVND(totalCycleSum)}` : '0 khoản';
+      }
+
+      const addMeta = document.getElementById('addCycleMeta');
+      if (addMeta) {
+        addMeta.textContent = totalCount > 0 ? `${totalCount} khoản trong kỳ` : 'Kỳ mới';
+      }
+
       container.innerHTML = '';
 
-      if (appState.transactions.length === 0) {
+      if (totalCount === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-icon">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.4;"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-            </div>
-            <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--text);">Chưa có khoản chi nào</div>
-            <div style="font-size: 13px;">Chuyển sang tab Nhập để tạo khoản chi đầu tiên</div>
+            <div class="empty-title">Chưa có khoản chi nào</div>
+            <div class="empty-sub">Chuyển sang tab Nhập để thêm khoản chi đầu tiên</div>
           </div>
         `;
         return;
       }
 
-      // Nhóm theo ngày (mới nhất trước)
       const groups = {};
       const sorted = [...appState.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -1730,64 +2211,70 @@
       });
 
       Object.keys(groups).forEach(dateStr => {
-        const dayDiv = document.createElement('div');
-        dayDiv.className = 'day-group';
+        const section = document.createElement('div');
+        section.className = 'ios-section';
 
         const d = new Date(dateStr);
         const dayLabel = `${d.getDate()} tháng ${d.getMonth() + 1}, ${d.getFullYear()}`;
-        dayDiv.innerHTML = `<div class="day-header">${dayLabel}</div>`;
+        const daySum = groups[dateStr].reduce((acc, item) => acc + (item.amount || 0), 0);
 
-        const listCard = document.createElement('div');
-        listCard.className = 'tx-list-card';
+        section.innerHTML = `
+          <div class="ios-section-header">
+            <span>${dayLabel}</span>
+            <span class="tabular">${formatVND(daySum)}</span>
+          </div>
+        `;
+
+        const listGroup = document.createElement('div');
+        listGroup.className = 'ios-group';
 
         groups[dateStr].forEach(tx => {
           const wrapper = document.createElement('div');
           wrapper.className = 'tx-item-wrapper';
 
-          // Mô tả cách chia
           let splitDesc = '';
           if (tx.splitMode === 'equal') {
-            splitDesc = 'Chia đều: ' + tx.beneficiaries.join(', ');
+            splitDesc = 'Chia đều ' + tx.beneficiaries.join(', ');
           } else {
             const parts = [];
-            if (tx.customShares.TP > 0) parts.push(`TP: ${formatVND(tx.customShares.TP)}`);
-            if (tx.customShares.XT > 0) parts.push(`XT: ${formatVND(tx.customShares.XT)}`);
-            if (tx.customShares.HK > 0) parts.push(`HK: ${formatVND(tx.customShares.HK)}`);
-            splitDesc = parts.join(' | ');
+            if (tx.customShares.TP > 0) parts.push(`TP ${formatVND(tx.customShares.TP)}`);
+            if (tx.customShares.XT > 0) parts.push(`XT ${formatVND(tx.customShares.XT)}`);
+            if (tx.customShares.HK > 0) parts.push(`HK ${formatVND(tx.customShares.HK)}`);
+            splitDesc = parts.join(' · ');
           }
 
+          const payerLower = tx.payer.toLowerCase();
+
           wrapper.innerHTML = `
-            <button class="tx-delete-btn" onclick="confirmDeleteTx('${tx.id}', event)">Xóa</button>
+            <button class="tx-delete-btn" type="button" onclick="confirmDeleteTx('${tx.id}', event)">Xóa</button>
             <div class="tx-item" id="item-${tx.id}" onclick="openEditModal('${tx.id}')">
               <div class="tx-info">
                 <div class="tx-title">${escapeHTML(tx.name)}</div>
-                <div class="tx-subtitle" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px;">
-                  <span class="member-badge ${tx.payer.toLowerCase()}">${tx.payer}</span>
-                  <span>ứng • ${splitDesc}</span>
+                <div class="tx-meta-line">
+                  <span class="tx-payer-tag"><span class="member-dot ${payerLower}"></span>${escapeHTML(tx.payer)}</span>
+                  <span>ứng · <span class="tabular">${splitDesc}</span></span>
+                  ${tx.isSettled ? '<span>· Đã thanh toán riêng</span>' : ''}
                 </div>
-                ${tx.note ? `<div class="tx-subtitle" style="margin-top: 3px; color: var(--text-muted); opacity: 0.9;">Ghi chú: ${escapeHTML(tx.note)}</div>` : ''}
-                <span class="tx-tag ${tx.isSettled ? 'tag-settled' : 'tag-unsettled'}">
-                  ${tx.isSettled ? 'Đã tất toán riêng' : 'Tính vào công nợ chung'}
-                </span>
+                ${tx.note ? `<div class="tx-note-line">${escapeHTML(tx.note)}</div>` : ''}
               </div>
-              <div class="tx-amount">
-                <div class="tx-amount-val">${formatVND(tx.amount)}</div>
+              <div class="tx-right">
+                <span class="tx-amount-val">${formatVND(tx.amount)}</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </div>
             </div>
           `;
 
-          // Gắn sự kiện vuốt iOS (Swipe to delete)
-          setupSwipe(wrapper.querySelector('.tx-item'));
-          listCard.appendChild(wrapper);
+          setupSwipe(wrapper, wrapper.querySelector('.tx-item'));
+          listGroup.appendChild(wrapper);
         });
 
-        dayDiv.appendChild(listCard);
-        container.appendChild(dayDiv);
+        section.appendChild(listGroup);
+        container.appendChild(section);
       });
     }
 
-    // Swipe to delete logic
-    function setupSwipe(el) {
+    // Swipe to delete (chỉ bật nền đỏ khi đang vuốt, không hở viền hồng)
+    function setupSwipe(wrapper, el) {
       let startX = 0;
       let currentTranslate = 0;
 
@@ -1797,20 +2284,27 @@
 
       el.addEventListener('touchmove', (e) => {
         const diffX = e.touches[0].clientX - startX;
-        if (diffX < 0 && diffX > -100) {
+        if (diffX < -4 && diffX > -100) {
+          wrapper.classList.add('swiping');
           el.style.transform = `translateX(${diffX}px)`;
           currentTranslate = diffX;
-        } else if (diffX >= 0) {
-          el.style.transform = `translateX(0px)`;
+        } else if (diffX >= -4) {
+          el.style.transform = 'translateX(0px)';
+          wrapper.classList.remove('swiping');
           currentTranslate = 0;
         }
       }, { passive: true });
 
       el.addEventListener('touchend', () => {
-        if (currentTranslate < -45) {
-          el.style.transform = `translateX(-80px)`;
+        if (currentTranslate < -44) {
+          wrapper.classList.add('swiping');
+          el.style.transform = 'translateX(-80px)';
         } else {
-          el.style.transform = `translateX(0px)`;
+          el.style.transform = 'translateX(0px)';
+          setTimeout(() => {
+            if (currentTranslate >= -44) wrapper.classList.remove('swiping');
+          }, 200);
+          currentTranslate = 0;
         }
       });
     }
@@ -1851,11 +2345,9 @@
       tx.isSettled = document.getElementById('editIsSettled').checked;
       tx.note = document.getElementById('editNote').value.trim();
 
-      // Tính lại shares tương ứng theo mode
       if (tx.splitMode === 'equal') {
         tx.customShares = calculateEqualSplit(newAmount, tx.beneficiaries, newPayer);
       } else {
-        // Tỷ lệ lại theo phần trăm cũ
         const oldSum = (tx.customShares.TP + tx.customShares.XT + tx.customShares.HK) || 1;
         tx.customShares.TP = Math.round((tx.customShares.TP / oldSum) * newAmount);
         tx.customShares.XT = Math.round((tx.customShares.XT / oldSum) * newAmount);
@@ -1864,29 +2356,29 @@
 
       saveState();
       closeEditModal();
-      showToast('Đã cập nhật khoản chi!');
+      showToast('Đã cập nhật khoản chi');
     });
 
     function deleteTransactionFromModal() {
       const id = document.getElementById('editId').value;
-      if (confirm('Bạn có chắc chắn muốn xóa khoản chi này không?')) {
+      if (confirm('Xóa khoản chi này khỏi sổ chi tiêu?')) {
         appState.transactions = appState.transactions.filter(x => x.id !== id);
         saveState();
         closeEditModal();
-        showToast('Đã xóa khoản chi!');
+        showToast('Đã xóa khoản chi');
       }
     }
 
     function confirmDeleteTx(id, event) {
       if (event) event.stopPropagation();
-      if (confirm('Xóa khoản chi này khỏi danh sách?')) {
+      if (confirm('Xóa khoản chi này khỏi sổ chi tiêu?')) {
         appState.transactions = appState.transactions.filter(x => x.id !== id);
         saveState();
-        showToast('Đã xóa khoản chi!');
+        showToast('Đã xóa khoản chi');
       }
     }
 
-    // --- THUẬT TOÁN TÍNH CÔNG NỢ & CẤN TRỪ TỐI ƯU ---
+    // --- TÍNH CÔNG NỢ & CẤN TRỪ TỐI ƯU ---
     function computeBalances() {
       const balances = {
         TP: { paid: 0, consumed: 0, net: 0 },
@@ -1895,15 +2387,12 @@
       };
 
       appState.transactions.forEach(tx => {
-        // Nếu đã tất toán riêng tại chỗ thì bỏ qua
         if (tx.isSettled) return;
 
-        // Tiền người ứng trả
         if (balances[tx.payer]) {
           balances[tx.payer].paid += tx.amount;
         }
 
-        // Tiền từng người thực tế tiêu
         if (tx.customShares) {
           balances.TP.consumed += (tx.customShares.TP || 0);
           balances.XT.consumed += (tx.customShares.XT || 0);
@@ -1911,9 +2400,6 @@
         }
       });
 
-      // Số dư ròng: Net = Paid - Consumed
-      // Dương (+) : Được nhận lại
-      // Âm (-) : Cần chuyển trả
       balances.TP.net = balances.TP.paid - balances.TP.consumed;
       balances.XT.net = balances.XT.paid - balances.XT.consumed;
       balances.HK.net = balances.HK.paid - balances.HK.consumed;
@@ -1921,10 +2407,9 @@
       return balances;
     }
 
-    // Rút gọn thành tối đa 2 giao dịch chuyển khoản cho 3 người
     function calculateOptimalTransfers(balances) {
-      const debtors = []; // Âm: cần trả
-      const creditors = []; // Dương: cần thu
+      const debtors = [];
+      const creditors = [];
 
       ['TP', 'XT', 'HK'].forEach(p => {
         const net = balances[p].net;
@@ -1939,8 +2424,8 @@
       creditors.sort((a, b) => b.amount - a.amount);
 
       const transfers = [];
-      let i = 0; // debtor index
-      let j = 0; // creditor index
+      let i = 0;
+      let j = 0;
 
       while (i < debtors.length && j < creditors.length) {
         const settleAmount = Math.min(debtors[i].amount, creditors[j].amount);
@@ -1965,25 +2450,42 @@
     // --- HIỂN THỊ TAB TỔNG HỢP ---
     function renderSummary() {
       const balances = computeBalances();
+      const unsettledTxs = appState.transactions.filter(tx => !tx.isSettled);
+      const totalSharedSpent = unsettledTxs.reduce((acc, tx) => acc + (tx.amount || 0), 0);
+
+      document.getElementById('summaryHeaderMeta').textContent = `${unsettledTxs.length} khoản chung`;
+      document.getElementById('slipTxCount').textContent = `${unsettledTxs.length} khoản`;
+      document.getElementById('slipTotalSpent').textContent = formatVND(totalSharedSpent);
+
+      const archLen = Array.isArray(appState.archives) ? appState.archives.length : 0;
+      document.getElementById('archiveCountBadge').textContent = archLen > 0 ? String(archLen) : '';
 
       ['TP', 'XT', 'HK'].forEach(p => {
+        const paid = balances[p].paid;
+        const barEl = document.getElementById('bar' + p);
+        document.getElementById('legendPaid' + p).textContent = formatVND(paid);
+        if (totalSharedSpent <= 0) {
+          barEl.style.flex = '1';
+          barEl.style.opacity = '0.22';
+        } else {
+          barEl.style.flex = paid > 0 ? String(paid) : '0';
+          barEl.style.opacity = paid > 0 ? '1' : '0';
+        }
+
         const net = balances[p].net;
         const netEl = document.getElementById('net' + p);
-        const paidEl = document.getElementById('paid' + p);
-        const conEl = document.getElementById('consumed' + p);
-
-        paidEl.textContent = formatVND(balances[p].paid);
-        conEl.textContent = formatVND(balances[p].consumed);
+        document.getElementById('paid' + p).textContent = formatVND(paid);
+        document.getElementById('consumed' + p).textContent = formatVND(balances[p].consumed);
 
         if (net > 50) {
           netEl.textContent = '+' + formatVND(net);
-          netEl.className = 'p-net val-positive';
+          netEl.className = 'member-balance-net val-positive';
         } else if (net < -50) {
           netEl.textContent = '-' + formatVND(Math.abs(net));
-          netEl.className = 'p-net val-negative';
+          netEl.className = 'member-balance-net val-negative';
         } else {
           netEl.textContent = '0 ₫';
-          netEl.className = 'p-net val-neutral';
+          netEl.className = 'member-balance-net val-neutral';
         }
       });
 
@@ -1993,9 +2495,9 @@
 
       if (transfers.length === 0) {
         transferContainer.innerHTML = `
-          <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 12px; color: var(--green); font-weight: 650; font-size: 13.5px; text-align: center;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>Cả phòng đã cân bằng 0 ₫. Không phát sinh công nợ.</span>
+          <div class="transfer-balanced">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Cả phòng đang cân bằng, không có khoản cần chuyển</span>
           </div>
         `;
       } else {
@@ -2003,47 +2505,47 @@
           const row = document.createElement('div');
           row.className = 'transfer-step';
           row.innerHTML = `
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="member-badge ${tr.from.toLowerCase()}">${tr.from}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              <span class="member-badge ${tr.to.toLowerCase()}">${tr.to}</span>
+            <div class="transfer-route">
+              <span class="transfer-who"><span class="member-dot ${tr.from.toLowerCase()}"></span>${escapeHTML(tr.from)}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--label-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              <span class="transfer-who"><span class="member-dot ${tr.to.toLowerCase()}"></span>${escapeHTML(tr.to)}</span>
             </div>
-            <span style="color: var(--primary); font-size: 15px; font-weight: 800; font-feature-settings: 'tnum';">${formatVND(tr.amount)}</span>
+            <span class="transfer-amount">${formatVND(tr.amount)}</span>
           `;
           transferContainer.appendChild(row);
         });
       }
     }
 
-    // --- COPY TÓM TẮT GỬI ZALO/MESSENGER ---
+    // --- COPY TÓM TẮT GỬI ZALO ---
     function copyDebtSummary() {
       const balances = computeBalances();
       const transfers = calculateOptimalTransfers(balances);
       const today = new Date().toLocaleDateString('vi-VN');
 
-      let text = `TIỀN PHÒNG (${today})\n`;
-      text += `──────────────────────────\n`;
+      let text = `Tiền phòng (${today})\n`;
+      text += `------------------------\n`;
       text += `Chuyển khoản bù trừ:\n`;
       if (transfers.length === 0) {
-        text += `• Cả phòng đã cân bằng, không có công nợ.\n`;
+        text += `- Cả phòng đang cân bằng (0 ₫)\n`;
       } else {
         transfers.forEach((tr) => {
-          text += `• ${tr.from} ➔ chuyển ${formatVND(tr.amount)} cho ${tr.to}\n`;
+          text += `- ${tr.from} -> chuyển ${formatVND(tr.amount)} cho ${tr.to}\n`;
         });
       }
-      text += `\nTổng kết kỳ này:\n`;
+      text += `\nCân đối kỳ này:\n`;
       ['TP', 'XT', 'HK'].forEach(p => {
         const net = balances[p].net;
-        let status = 'Cân bằng (0₫)';
+        let status = 'Cân bằng (0 ₫)';
         if (net > 50) status = `Nhận lại +${formatVND(net)}`;
         else if (net < -50) status = `Cần trả -${formatVND(Math.abs(net))}`;
-        text += `• ${p}: ${status} (Đã chi: ${formatVND(balances[p].paid)} | Tiêu: ${formatVND(balances[p].consumed)})\n`;
+        text += `- ${p}: ${status} (Ứng ${formatVND(balances[p].paid)} | Tiêu ${formatVND(balances[p].consumed)})\n`;
       });
-      text += `──────────────────────────`;
+      text += `------------------------`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('Đã sao chép tóm tắt vào bộ nhớ tạm!');
+          showToast('Đã sao chép gửi Zalo');
         }).catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
@@ -2057,17 +2559,17 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('Đã sao chép tóm tắt vào bộ nhớ tạm!');
+      showToast('Đã sao chép gửi Zalo');
     }
 
     // --- CHỐT SỔ (ARCHIVE) ---
     function settleCurrentCycle() {
       if (appState.transactions.length === 0) {
-        showToast('Không có khoản chi nào để chốt sổ!');
+        showToast('Chưa có khoản chi nào để chốt sổ');
         return;
       }
 
-      if (!confirm('Bạn có chắc chắn muốn chốt sổ kỳ này không?\n\n• Các khoản chi hiện tại sẽ được lưu vào lịch sử lưu trữ.\n• Gợi ý: Hãy bấm "Xuất file .json" ở bên dưới nếu bạn sắp dọn dẹp Safari!')) {
+      if (!confirm('Chốt sổ kỳ này?\n\nCác khoản chi hiện tại sẽ được lưu vào lịch sử để bắt đầu kỳ mới.')) {
         return;
       }
 
@@ -2085,11 +2587,10 @@
       if (!appState.archives) appState.archives = [];
       appState.archives.unshift(archiveRecord);
 
-      // Xóa các giao dịch hiện tại để bắt đầu kỳ mới
       appState.transactions = [];
       saveState();
 
-      showToast('Đã chốt sổ kỳ này! Đừng quên xuất backup nếu cần');
+      showToast('Đã chốt sổ kỳ này');
     }
 
     function showArchiveHistory() {
@@ -2097,40 +2598,42 @@
       container.innerHTML = '';
 
       if (!appState.archives || appState.archives.length === 0) {
-        container.innerHTML = '<div class="empty-state">Chưa có kỳ nào được chốt sổ</div>';
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-title">Chưa có kỳ nào được chốt</div>
+            <div class="empty-sub">Các kỳ đã chốt sổ sẽ hiển thị tại đây</div>
+          </div>
+        `;
       } else {
         appState.archives.forEach((arch, idx) => {
           const d = new Date(arch.settledDate);
-          const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+          const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} · ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
           const cycleNumber = appState.archives.length - idx;
           const cycleTotalAmount = arch.transactions.reduce((acc, t) => acc + (t.amount || 0), 0);
 
-          // Render từng khoản chi chi tiết
           let txItemsHTML = '';
           arch.transactions.forEach(tx => {
             let splitDesc = '';
             if (tx.splitMode === 'equal') {
-              splitDesc = 'Chia đều: ' + (tx.beneficiaries || []).join(', ');
+              splitDesc = 'Chia đều ' + (tx.beneficiaries || []).join(', ');
             } else if (tx.customShares) {
               const parts = [];
-              if (tx.customShares.TP > 0) parts.push(`TP: ${formatVND(tx.customShares.TP)}`);
-              if (tx.customShares.XT > 0) parts.push(`XT: ${formatVND(tx.customShares.XT)}`);
-              if (tx.customShares.HK > 0) parts.push(`HK: ${formatVND(tx.customShares.HK)}`);
-              splitDesc = parts.join(' | ');
+              if (tx.customShares.TP > 0) parts.push(`TP ${formatVND(tx.customShares.TP)}`);
+              if (tx.customShares.XT > 0) parts.push(`XT ${formatVND(tx.customShares.XT)}`);
+              if (tx.customShares.HK > 0) parts.push(`HK ${formatVND(tx.customShares.HK)}`);
+              splitDesc = parts.join(' · ');
             }
 
             txItemsHTML += `
-              <div style="padding: 8px 10px; background: var(--surface); border-radius: 8px; margin-bottom: 6px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
-                <div style="flex: 1; padding-right: 8px;">
-                  <div style="font-weight: 700; font-size: 13px; color: var(--text);">${escapeHTML(tx.name)}</div>
-                  <div style="font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; margin-top: 2px;">
-                    <span>${tx.date} •</span>
-                    <span class="member-badge ${tx.payer.toLowerCase()}">${tx.payer}</span>
-                    <span>ứng • ${splitDesc}</span>
+              <div class="archive-tx-row">
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-weight: 500; font-size: 15px; color: var(--label);">${escapeHTML(tx.name)}</div>
+                  <div style="font-size: 13px; color: var(--label-secondary); margin-top: 2px;">
+                    ${escapeHTML(tx.date)} · ${escapeHTML(tx.payer)} ứng · ${splitDesc}
                   </div>
-                  ${tx.note ? `<div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Ghi chú: ${escapeHTML(tx.note)}</div>` : ''}
+                  ${tx.note ? `<div style="font-size: 12px; color: var(--label-tertiary); margin-top: 2px;">${escapeHTML(tx.note)}</div>` : ''}
                 </div>
-                <div style="font-weight: 800; font-size: 13px; color: var(--primary); text-align: right; white-space: nowrap;">
+                <div class="tabular" style="font-weight: 600; font-size: 15px; color: var(--label); white-space: nowrap;">
                   ${formatVND(tx.amount)}
                 </div>
               </div>
@@ -2138,49 +2641,36 @@
           });
 
           const div = document.createElement('div');
-          div.className = 'card';
-          div.style.marginBottom = '14px';
+          div.className = 'archive-card';
           div.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+            <div class="archive-head">
               <div>
-                <div style="font-weight: 800; font-size: 16px; color: var(--text);">Kỳ chốt #${cycleNumber}</div>
-                <div style="font-size: 12px; color: var(--text-muted);">${dateStr}</div>
+                <div class="archive-title">Kỳ chốt #${cycleNumber}</div>
+                <div class="archive-date">${dateStr}</div>
               </div>
-              <div style="font-size: 14px; font-weight: 800; color: var(--text);">
-                ${formatVND(cycleTotalAmount)}
-              </div>
+              <div class="archive-total">${formatVND(cycleTotalAmount)}</div>
             </div>
 
-            <!-- Bảng công nợ kỳ đó -->
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; background: var(--surface-subtle); padding: 8px; border-radius: 10px;">
-              <div style="text-align: center; font-size: 11px;">
-                <b>TP</b><br>
-                Ứng: ${formatVND(arch.finalBalances.TP.paid)}<br>
-                Tiêu: ${formatVND(arch.finalBalances.TP.consumed)}
-              </div>
-              <div style="text-align: center; font-size: 11px;">
-                <b>XT</b><br>
-                Ứng: ${formatVND(arch.finalBalances.XT.paid)}<br>
-                Tiêu: ${formatVND(arch.finalBalances.XT.consumed)}
-              </div>
-              <div style="text-align: center; font-size: 11px;">
-                <b>HK</b><br>
-                Ứng: ${formatVND(arch.finalBalances.HK.paid)}<br>
-                Tiêu: ${formatVND(arch.finalBalances.HK.consumed)}
-              </div>
+            <div style="margin-bottom: 12px;">
+              ${arch.transfers.length === 0
+                ? '<div style="font-size: 14px; color: var(--label-secondary);">Đã cân bằng 0 ₫</div>'
+                : arch.transfers.map(t => `
+                    <div class="transfer-step" style="margin-bottom: 6px;">
+                      <span class="transfer-route" style="font-size: 14px;">
+                        <span class="transfer-who"><span class="member-dot ${t.from.toLowerCase()}"></span>${escapeHTML(t.from)}</span>
+                        <span style="color: var(--label-tertiary); font-weight: 400;">chuyển</span>
+                        <span class="transfer-who"><span class="member-dot ${t.to.toLowerCase()}"></span>${escapeHTML(t.to)}</span>
+                      </span>
+                      <span class="transfer-amount" style="font-size: 15px;">${formatVND(t.amount)}</span>
+                    </div>
+                  `).join('')}
             </div>
 
-            <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 4px;">Lệnh chuyển khoản đã chốt:</div>
-            <div style="margin-bottom: 10px;">
-              ${arch.transfers.length === 0 ? '<div style="font-size: 12px; color: var(--green); font-weight: 650;">Đã cân bằng 0 ₫</div>' : arch.transfers.map(t => `<div style="font-size: 12px; font-weight: 650; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;"><span class="member-badge ${t.from.toLowerCase()}">${t.from}</span><span style="color: var(--text-muted); font-size: 11px;">chuyển</span><span class="member-badge ${t.to.toLowerCase()}">${t.to}</span><span>:</span><span style="color: var(--primary); font-weight: 800; font-feature-settings: 'tnum';">${formatVND(t.amount)}</span></div>`).join('')}
-            </div>
-
-            <!-- Nút bấm mở xem chi tiết các món chi -->
-            <button type="button" class="btn-chip" style="width: 100%; padding: 8px; font-size: 12px; font-weight: 700; border-radius: 8px;" onclick="toggleArchiveDetail('${arch.id}')">
-              Xem chi tiết ${arch.transactions.length} khoản chi trong kỳ
+            <button type="button" class="ios-chip-btn" style="width: 100%;" onclick="toggleArchiveDetail('${arch.id}')">
+              Xem ${arch.transactions.length} khoản chi trong kỳ
             </button>
 
-            <div id="detail-${arch.id}" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);">
+            <div id="detail-${arch.id}" class="archive-detail-list">
               ${txItemsHTML}
             </div>
           `;
@@ -2194,11 +2684,7 @@
     function toggleArchiveDetail(archiveId) {
       const el = document.getElementById('detail-' + archiveId);
       if (el) {
-        if (el.style.display === 'none' || el.style.display === '') {
-          el.style.display = 'block';
-        } else {
-          el.style.display = 'none';
-        }
+        el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
       }
     }
 
@@ -2206,13 +2692,18 @@
       document.getElementById('archiveModal').classList.remove('active');
     }
 
-    // --- XUẤT / NHẬP SAO LƯU (BACKUP & RESTORE) ---
+    document.querySelectorAll('.sheet-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('active');
+      });
+    });
+
+    // --- XUẤT / NHẬP SAO LƯU ---
     async function exportDataJSON() {
       const fileName = `tien_phong_backup_${new Date().toISOString().slice(0, 10)}.json`;
       const jsonContent = JSON.stringify(appState, null, 2);
       const blob = new Blob([jsonContent], { type: 'application/json' });
 
-      // 1. Dùng Web Share API để mở menu chia sẻ của iOS (chọn Google Drive / Tệp)
       if (navigator.share) {
         try {
           const file = new File([blob], fileName, { type: 'application/json' });
@@ -2220,25 +2711,24 @@
             await navigator.share({
               files: [file],
               title: 'Sao lưu Tiền Phòng',
-              text: 'File sao lưu dữ liệu Quản lý tiền phòng'
+              text: 'Tệp sao lưu dữ liệu Tiền Phòng'
             });
-            showToast('Đã mở bảng lưu trữ Drive / Chia sẻ!');
+            showToast('Đã mở bảng chia sẻ');
             return;
           }
         } catch (err) {
-          if (err.name === 'AbortError') return; // Người dùng bấm huỷ
+          if (err.name === 'AbortError') return;
         }
       }
 
-      // 2. Fallback nếu thiết bị không hỗ trợ share file (tải xuống thông thường)
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(jsonContent);
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(jsonContent);
       const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", fileName);
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', fileName);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      showToast('Đã tải xuống file sao lưu!');
+      showToast('Đã tải xuống tệp sao lưu');
     }
 
     function triggerImportJSON() {
@@ -2257,11 +2747,10 @@
             const txCount = imported.transactions.length;
             const archiveCount = Array.isArray(imported.archives) ? imported.archives.length : 0;
 
-            const msg = `THÔNG TIN FILE SAO LƯU:\n` +
-                        `• Khoản chi hiện tại: ${txCount} mục\n` +
-                        `• Lịch sử các kỳ đã chốt: ${archiveCount} kỳ\n\n` +
-                        `LƯU Ý: Khôi phục file này sẽ GHI ĐÈ toàn bộ dữ liệu hiện có trên máy.\n` +
-                        `Bạn có chắc chắn muốn tiến hành khôi phục không?`;
+            const msg = `Thông tin tệp sao lưu:\n` +
+                        `- Khoản chi hiện tại: ${txCount} mục\n` +
+                        `- Lịch sử đã chốt: ${archiveCount} kỳ\n\n` +
+                        `Khôi phục tệp này sẽ thay thế dữ liệu hiện có trên máy. Tiếp tục?`;
 
             if (confirm(msg)) {
               appState = {
@@ -2269,13 +2758,13 @@
                 archives: Array.isArray(imported.archives) ? imported.archives : []
               };
               saveState();
-              showToast(`Khôi phục thành công (${txCount} khoản chi, ${archiveCount} kỳ đã chốt)!`);
+              showToast(`Đã khôi phục ${txCount} khoản chi`);
             }
           } else {
-            alert('File sao lưu không đúng định dạng của ứng dụng Quản lý tiền phòng!');
+            alert('Tệp không đúng định dạng sao lưu của Tiền Phòng');
           }
         } catch (err) {
-          alert('Không thể đọc file sao lưu: ' + err.message);
+          alert('Không thể đọc tệp sao lưu: ' + err.message);
         }
         event.target.value = '';
       };
@@ -2283,33 +2772,32 @@
     }
 
     function resetAllData() {
-      if (confirm('CẢNH BÁO NGUY HIỂM: Thao tác này sẽ XÓA SẠCH TOÀN BỘ dữ liệu (tất cả các khoản chi hiện tại và toàn bộ lịch sử các kỳ đã chốt sổ). Bạn có chắc chắn muốn xóa hết không?')) {
+      if (confirm('Xóa tất cả dữ liệu?\n\nToàn bộ khoản chi hiện tại và lịch sử các kỳ đã chốt sẽ bị xóa vĩnh viễn.')) {
         appState = { transactions: [], archives: [] };
         saveState();
-        showToast('Đã xóa sạch toàn bộ dữ liệu về 0!');
+        showToast('Đã xóa tất cả dữ liệu');
       }
     }
 
-    // --- TIỆN ÍCH KHÁC ---
+    // --- TIỆN ÍCH ---
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
+      setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
     function escapeHTML(str) {
-      return String(str).replace(/[&<>'"]/g, 
+      return String(str).replace(/[&<>'"]/g,
         tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
       );
     }
 
-    // Thiết lập ngày mặc định là hôm nay
     document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
 
-    // Khởi chạy
     initTheme();
     loadState();
+    updateLiveSplitHint();
   </script>
 </body>
 </html>
